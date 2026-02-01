@@ -2,6 +2,19 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
+#Background color 
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #e0f2fe;
+    }
+
+   
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 # Title of the app
 st.title("Researcher Profile Page with STEM Data")
 
@@ -9,21 +22,52 @@ st.title("Researcher Profile Page with STEM Data")
 name = "Mr Dion Steven Tawanda Mazhawidza "
 field = "Information Systems/ Data Analytics"
 institution = "University of the Western Cape"
+Hobbies = "Playing sports and reading books"
+About = "I am a Mastercard Foundation Scholar pursuing a master’s degree in Information Systems, with hands-on experience through research projects and my role as an Information Systems Assistant. I specialise in data analytics, statistical analysis, and data visualization, translating complex datasets into actionable insights that support informed decision-making. Passionate about delivering data-driven solutions, I focus on extracting meaningful insights to help organizations achieve their goals. Committed to continuous learning and professional growth, I contribute to teams by turning raw data into clear, compelling stories that drive strategic business outcomes. I am actively seeking opportunities to apply my skills and practical experience while further developing my expertise in information systems, data analytics, and business intelligence."
 
 # Display basic profile information
 st.header("Researcher Overview")
 st.write(f"**Name:** {name}")
 st.write(f"**Field of Research:** {field}")
 st.write(f"**Institution:** {institution}")
+st.write(f"**Hobbies:** {Hobbies}")
 
+st.header("About Me")
+st.write(About)
+ 
 st.image(
-    "https://www.michiganstateuniversityonline.com/resources/business-analytics/types-of-data-analytics-and-how-to-apply-them/",
-    caption="Data analtyics  (Picture)"
+    "logistics-3125131_1280.jpg",
+    caption="Data analytics (Picture)"
 )
+# Add a section for Education and Certificates. 
+st.header("Education & Certifications")
+st.write ("""
+**Master of Information Systems (Data Analytics)** | Feb 2025 - Current  
+University of the Western Cape  
+- Research topic: Predicting Last-Mile Delivery Duration at a South African E-Retailer  
+- Achievements: (2025) Mastercard Foundation Scholar  
 
+**Post Graduate Diploma (Data Analytics and Business Intelligence)** | Feb 2023 - Jul 2024  
+University of the Western Cape  
+- Modules: Decision-Making in Business, Data Management, Statistics & Data Visualization, Data Analytics & Business Intelligence, Data Mining  
+- Research topic: Predictive modelling for preoperative and intraoperative distal pancreatectomy surgery complications  
+- Achievements: SS4LS Bursary (2023-2024), Golden Key International Honour Society  
+
+**Bachelor of Commerce (Honours) in Information Systems** | Feb 2022 - Dec 2022  
+University of the Western Cape  
+- Majors: Information Systems  
+
+**Bachelor of Commerce in Information Systems and Finance** | Feb 2019 – Dec 2021  
+University of the Western Cape  
+- Majors: Information Systems & Management  
+
+**National Senior Certificate** | Jan 2013 – Dec 2017  
+Prince Edward School  
+- Subjects: Computing, Business Studies, Economics
+""")
 # Add a section for publications
 st.header("Publications")
-uploaded_file = st.file_uploader("", type = "pdf")
+uploaded_file = st.file_uploader("Downloads", type = ["csv", "pdf"])
 
 if uploaded_file:
     publications = pd.read_csv(uploaded_file)
@@ -49,7 +93,7 @@ if uploaded_file:
     else:
         st.write("The CSV does not have a 'Year' column to visualize trends.")
 
-# Add STEM Data Section
+# Add E-logitics Data Section
 st.header("Explore STEM Data")
 
 # Generate dummy data
@@ -58,6 +102,7 @@ physics_data = pd.DataFrame({
     "Energy (MeV)": [4.2, 1.5, 2.9, 3.4, 7.1],
     "Date": pd.date_range(start="2024-01-01", periods=5),
 })
+
 
 astronomy_data = pd.DataFrame({
     "Celestial Object": ["Mars", "Venus", "Jupiter", "Saturn", "Moon"],
@@ -72,11 +117,19 @@ weather_data = pd.DataFrame({
     "Recorded Date": pd.date_range(start="2024-01-01", periods=5),
 })
 
-# Tabbed view for STEM data
-st.subheader("STEM Data Viewer")
+engineering_data = pd.DataFrame({
+    "Material": ["Steel", "Aluminium", "Copper", "Titanium", "Carbon Fiber"],
+    "Tensile Strength (MPa)": [400, 310, 210, 950, 3500],
+    "Density (g/cm³)": [7.85, 2.70, 8.96, 4.51, 1.60],
+    "Test Date": pd.date_range(start="2024-01-01", periods=5),
+})
+
+
+# Tabbed view for Logistics data
+st.subheader("Stem Data Viewer")
 data_option = st.selectbox(
     "Choose a dataset to explore", 
-    ["Physics Experiments", "Astronomy Observations", "Weather Data"]
+    ["Physics Experiments", "Astronomy Observations", "Weather Data", "Engineering Data"]
 )
 
 if data_option == "Physics Experiments":
@@ -114,7 +167,22 @@ elif data_option == "Weather Data":
     st.write(f"Filtered Results for Temperature {temp_filter} and Humidity {humidity_filter}:")
     st.dataframe(filtered_weather)
 
+elif data_option == "Engineering Data":
+    st.write("### Engineering Data")
+    st.dataframe(engineering_data)
+    # Add widgets to filter by temperature and humidity
+    Strength_filter = st.slider("Filter by Tensile Strength ", 100, 4000, (100, 4000))
+    Density_filter = st.slider("Filter by Density (g/cm³) ", 0, 10.0, (0, 10.0))
+    filtered_engineering = engineering_data[
+        engineering_data["Tensile Strength (MPa)"].between(Strength_filter[0], Strength_filter[1]) &
+        engineering_data["Density (g/cm³)"].between(Density_filter[0], Density_filter[1])
+    ]
+    st.write(f"Filtered Results for Tensile Strength (MPa) {Strength_filter} and Density {Density_filter}:")
+    st.dataframe(filtered_engineering)
+    
+    
+
 # Add a contact section
 st.header("Contact Information")
-email = "jane.doe@example.com"
+email = "diontawanda22@gmail.com"
 st.write(f"You can reach {name} at {email}.")
